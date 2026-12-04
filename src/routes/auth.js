@@ -72,8 +72,9 @@ router.post("/register", async (req, res) => {
 
 router.post("/login", async (req, res) => {
   try {
-    const identifier = cleanText(req.body.identifier, 120).toLowerCase();
     const password = typeof req.body.password === "string" ? req.body.password : "";
+   const rawIdentifier = req.body.identifier ?? req.body.email ?? "";
+   const identifier = cleanText(rawIdentifier, 120).toLowerCase();
 
     if (!identifier || !password) {
       return res.status(400).json({ error: "Enter your username/email and password." });
@@ -117,7 +118,7 @@ router.get("/me", requireAuth, async (req, res) => {
     .single();
 
   if (error || !user) {
-    clearSessionCookie(res);
+    setSessionCookie(req, res, token);
     return res.status(401).json({ error: "User not found." });
   }
   return res.json({ user });

@@ -179,7 +179,7 @@ function renderAuthUI() {
 }
 
 function renderGuestProfile() {
-  els.profileAvatarLg.textContent = "G";
+  els.profileAvatarLg.textContent = "✦";
   els.profileAvatarLg.style.background = "var(--lilac)";
   els.profileDisplayName.textContent = "Guest Explorer";
   els.profileUsername.textContent = "@guest";
@@ -725,7 +725,7 @@ els.authForm.addEventListener("submit", async (e) => {
           email,
           password
         }
-      : { email, password };
+      : { identifier: email, password };
 
   const endpoint = state.authMode === "signup" ? "/api/auth/register" : "/api/auth/login";
 
@@ -825,9 +825,12 @@ els.feedSearchInput.addEventListener("input", (e) => {
 // Boot
 (async function init() {
   await loadSession();
+  if (state.currentUser) {
+    state.viewingUsername = state.currentUser.username;
+  }
   await Promise.all([
     loadDiscoverPeople(),
     loadFeed(),
-    loadProfile(state.currentUser?.username || null)
+    loadProfile(state.viewingUsername)
   ]);
 })();
