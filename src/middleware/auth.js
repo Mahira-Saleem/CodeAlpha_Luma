@@ -10,8 +10,10 @@ function signToken(payload) {
   return jwt.sign(payload, secret, { expiresIn: "7d" });
 }
 
-function setSessionCookie(req, res, token) {
-  const isHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
+function setSessionCookie(res, token, req = {}) {
+  const headers = req?.headers || {};
+  const isHttps = Boolean(req?.secure || headers["x-forwarded-proto"] === "https");
+
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
