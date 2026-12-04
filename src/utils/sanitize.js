@@ -13,7 +13,7 @@ function isValidUrl(url) {
   }
 }
 
-Module.exports = {
+module.exports = {
   cleanText,
   isValidUrl
 };
