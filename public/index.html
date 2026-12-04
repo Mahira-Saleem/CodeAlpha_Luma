@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luma — Pastel Moments</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f29cb8'/%3E%3Cstop offset='100%25' stop-color='%239f88f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23fffaf5'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23e3f6ee'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-blush"></span>
+    <span class="orb orb-lilac"></span>
+    <span class="orb orb-mint"></span>
+    <span class="orb orb-peach"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Glass Navigation -->
+    <header class="topbar">
+      <button type="button" class="brand" id="brandHomeBtn">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="5.5" fill="#fffaf5" />
+            <circle cx="18.2" cy="5.8" r="2.3" fill="#e3f6ee" />
+            <path
+              d="M12 2.5V4.2M12 19.8V21.5M2.5 12H4.2M19.8 12H21.5"
+              stroke="#fffaf5"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">Luma</span>
+      </button>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="feedSearchInput"
+          placeholder="Search @username or captions..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions" id="authHeaderActions">
+        <button type="button" class="btn btn-soft" id="openActivityBtn" title="Activity">
+          <span>Activity</span>
+          <span class="badge-dot" id="activityDot"></span>
+        </button>
+        <button type="button" class="btn btn-soft" id="openLoginBtn">Sign In</button>
+        <button type="button" class="btn btn-primary" id="openSignupBtn">Join Luma</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Layout -->
+    <main class="main-grid">
+      <!-- Left / Center Feed Column -->
+      <section class="feed-column">
+        <!-- Discover People Strip -->
+        <div class="discover-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Discover People</h2>
+              <p class="section-sub">Follow creators to build your pastel feed</p>
+            </div>
+            <span class="pill-tag pill-mint">Community</span>
+          </div>
+          <div class="people-strip" id="discoverPeopleStrip">
+            <div class="muted-note">Loading members...</div>
+          </div>
+        </div>
+
+        <!-- Composer Card (when signed in) -->
+        <div class="composer-card hidden" id="composerCard">
+          <div class="composer-top">
+            <div class="avatar-badge" id="composerAvatar">L</div>
+            <textarea
+              id="postCaptionInput"
+              rows="2"
+              maxlength="1000"
+              placeholder="Share a quiet moment, cozy find, or daily snapshot..."
+            ></textarea>
+          </div>
+
+          <div class="composer-extras">
+            <input
+              type="url"
+              id="postImageInput"
+              placeholder="Optional image URL (https://...)"
+            />
+            <div class="mood-selector" id="moodSelector">
+              <button type="button" class="mood-chip active" data-mood="Cozy">Cozy</button>
+              <button type="button" class="mood-chip" data-mood="Daily">Daily</button>
+              <button type="button" class="mood-chip" data-mood="Inspo">Inspo</button>
+            </div>
+          </div>
+
+          <div class="composer-footer">
+            <span class="char-counter" id="captionCounter">0 / 1000</span>
+            <button type="button" class="btn btn-primary" id="publishPostBtn">Post Moment</button>
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-bar" id="filterBar">
+          <button type="button" class="filter-tab active" data-filter="all">All</button>
+          <button type="button" class="filter-tab" data-filter="following">Following</button>
+          <button type="button" class="filter-tab" data-filter="saved">Saved</button>
+          <button type="button" class="filter-tab" data-filter="Cozy">Cozy</button>
+          <button type="button" class="filter-tab" data-filter="Daily">Daily</button>
+          <button type="button" class="filter-tab" data-filter="Inspo">Inspo</button>
+        </div>
+
+        <!-- Posts Stream -->
+        <div class="posts-stream" id="postsStream">
+          <div class="glass-card empty-state">Loading moments...</div>
+        </div>
+      </section>
+
+      <!-- Right Profile & Quick Summary Column -->
+      <aside class="side-column">
+        <div class="profile-card" id="profilePanel">
+          <div class="profile-banner"></div>
+          <div class="profile-body">
+            <div class="profile-avatar-lg" id="profileAvatarLg">L</div>
+            <h2 class="profile-name" id="profileDisplayName">Guest Explorer</h2>
+            <p class="profile-handle" id="profileUsername">@guest</p>
+            <p class="profile-bio" id="profileBio">
+              Sign in or create an account to post moments, follow people, like posts, and save favorites.
+            </p>
+
+            <div class="stats-row">
+              <button type="button" class="stat-box" id="statPostsBtn">
+                <strong id="statPostsCount">0</strong>
+                <span>Posts</span>
+              </button>
+              <button type="button" class="stat-box" id="statFollowersBtn">
+                <strong id="statFollowersCount">0</strong>
+                <span>Followers</span>
+              </button>
+              <button type="button" class="stat-box" id="statFollowingBtn">
+                <strong id="statFollowingCount">0</strong>
+                <span>Following</span>
+              </button>
+            </div>
+
+            <div class="profile-actions" id="profileActions">
+              <button type="button" class="btn btn-primary full-width" id="sideAuthBtn">
+                Create or Sign In
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Grid Preview -->
+        <div class="glass-card mini-grid-card">
+          <div class="section-head">
+            <h3 class="section-title">Recent Grid</h3>
+            <span class="pill-tag pill-lilac" id="gridCountBadge">0</span>
+          </div>
+          <div class="mini-grid" id="profileMiniGrid">
+            <div class="muted-note">Posts will appear here.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 id="authModalTitle">Welcome to Luma</h2>
+        <button type="button" class="icon-btn" id="closeAuthModalBtn">✕</button>
+      </div>
+
+      <div class="segmented-switch">
+        <button type="button" class="seg-btn active" id="tabLogin">Sign In</button>
+        <button type="button" class="seg-btn" id="tabSignup">Create Account</button>
+      </div>
+
+      <form id="authForm" class="stack-form">
+        <div class="field-group hidden" id="displayNameGroup">
+          <label for="authDisplayName">Display Name</label>
+          <input type="text" id="authDisplayName" maxlength="50" placeholder="Mahira" />
+        </div>
+
+        <div class="field-group hidden" id="usernameGroup">
+          <label for="authUsername">Username</label>
+          <input type="text" id="authUsername" maxlength="24" placeholder="mahi_fire" />
+        </div>
+
+        <div class="field-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+
+        <div class="field-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" />
+        </div>
+
+        <p class="form-error hidden" id="authErrorMsg"></p>
+
+        <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-backdrop hidden" id="editProfileModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2>Edit Profile</h2>
+        <button type="button" class="icon-btn" id="closeEditModalBtn">✕</button>
+      </div>
+      <form id="editProfileForm" class="stack-form">
+        <div class="field-group">
+          <label for="editDisplayName">Display Name</label>
+          <input type="text" id="editDisplayName" required maxlength="50" />
+        </div>
+        <div class="field-group">
+          <label for="editBio">Bio</label>
+          <textarea id="editBio" rows="3" maxlength="180"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="editAvatarUrl">Avatar Image URL (optional)</label>
+          <input type="url" id="editAvatarUrl" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Followers / Following List Modal -->
+  <div class="modal-backdrop hidden" id="connectionsModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 id="connectionsModalTitle">Connections</h2>
+        <button type="button" class="icon-btn" id="closeConnectionsModalBtn">✕</button>
+      </div>
+      <div class="connections-list" id="connectionsListBody"></div>
+    </div>
+  </div>
+
+  <!-- Activity Drawer -->
+  <div class="drawer-backdrop hidden" id="activityDrawer">
+    <aside class="drawer-panel">
+      <div class="modal-head">
+        <h2>Activity</h2>
+        <button type="button" class="icon-btn" id="closeActivityDrawerBtn">✕</button>
+      </div>
+      <p class="section-sub">Recent likes, comments, and new followers</p>
+      <div class="activity-list" id="activityListBody">
+        <div class="muted-note">Sign in to see your activity.</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast hidden" id="toastBanner"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
