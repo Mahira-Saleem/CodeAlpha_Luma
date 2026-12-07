@@ -179,7 +179,7 @@ function renderAuthUI() {
 }
 
 function renderGuestProfile() {
-  els.profileAvatarLg.textContent = "✦";
+  els.profileAvatarLg.textContent = "G";
   els.profileAvatarLg.style.background = "var(--lilac)";
   els.profileDisplayName.textContent = "Guest Explorer";
   els.profileUsername.textContent = "@guest";
